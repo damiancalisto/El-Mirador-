@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import {
+  formatDate,
+  getAuthor,
+  getCategory,
+  getContentBySlug,
+  getRelatedContents,
+  getSeriesById,
+  getStatus,
+  typeLabel,
+} from '../../lib/api';
+
+const content = await getContentBySlug(Astro.params.slug ?? '');
+
+if (!content) {
+  return Astro.redirect('/404');
+}
+const [author, category, series, status, related] = await Promise.all([
+  getAuthor(content.authorId),
+  getCategory(content.category),
+  getSeriesById(content.seriesId),
+  getStatus(content.status),
+  getRelatedContents(content, 2),
+]);
+const jsonUrl = `/api/contents/${content.slug}.json`;
+---
+
+<BaseLayout title={content.title} description={content.excerpt}>
+  <!-- Barra de progreso de lectura -->
+  <div
+    id="progreso-lectura"
+    class="fixed top-0 left-0 z-[60] h-1 w-0 bg-brand transition-[width] duration-150 ease-out"
+    role="progressbar"
+    aria-label="Progreso de lectura"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+  ></div>
+
+  <article>
+    <!-- Cabecera del artículo -->
+    <header class="border-b border-line">
+      <div class="mx-auto max-w-4xl px-5 pt-10 pb-12 sm:px-8">
+        <nav class="flex flex-wrap items-center gap-2 text-xs text-ink-soft" aria-label="Ruta de navegación">
+          <a href="/" class="hover:text-brand">Inicio</a><span aria-hidden="true">/</span>
+          <a href="/catalogo" class="hover:text-brand">Catálogo</a><span aria-hidden="true">/</span>
+          <a href={`/catalogo?category=${content.category}`} class="hover:text-brand"
+            >{category?.name}</a
+          >
+        </nav>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <span
+            class="rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-[0.12em] text-white uppercase"
+            style={`background-color: ${category?.color ?? '#a34a1c'}`}>{category?.name}</span
+          >
+          <span class="text-[0.7rem] font-bold tracking-[0.14em] text-brand uppercase"
+            >{typeLabel[content.type] ?? content.type}</span
+          >
+          {
+            series && (
+              <a
+                href={`/catalogo?series=${series.id}`}
+                class="text-[0.7rem] font-semibold tracking-wide text-ink-soft hover:text-brand"
+              >
+                {series.name}
+              </a>
+            )
+          }
+          {
+            content.status !== 'published' && (
+              <span
+                class="rounded-full px-3 py-1 text-[0.65rem] font-bold tracking-wide text-white"
+                style={`background-color: ${status?.color ?? '#6b7280'}`}
+              >
+                {status?.name ?? content.status}
+              </span>
+            )
+          }
+        </div>
+
+        <h1
+          transition:name={`title-${content.slug}`}
+          class="mt-5 font-display text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          {content.title}
+        </h1>
+        <p class="mt-6 max-w-3xl font-display text-xl leading-relaxed text-ink-soft sm:text-2xl">
+          {content.excerpt}
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+          <span
+            class="grid size-12 place-items-center rounded-full bg-brand-soft font-display text-lg font-bold text-brand"
+            aria-hidden="true">{author?.avatar}</span
+          >
+          <div class="mr-auto">
+            <p class="font-semibold">{author?.name}</p>
+            <p class="text-xs text-ink-soft">{author?.role}</p>
+          </div>
+          <div class="text-right text-xs text-ink-soft">
+            <p>{formatDate(content.publishedAt)}</p>
+            <p class="mt-0.5">{content.readingMinutes} min de lectura</p>
+          </div>
+          <button
+            id="copiar"
+            type="button"
+            class="rounded-full border border-line px-4 py-2 text-xs font-semibold transition-colors hover:border-brand hover:text-brand"
+            >Copiar enlace</button
+          >
+        </div>
+      </div>
+
+      <!-- Portada con imagen del catálogo (gradiente de respaldo) -->
+      <div
+        class="cover-grain relative h-56 overflow-hidden sm:h-80 lg:h-96"
+        style={`background-image: linear-gradient(135deg, ${content.cover.from}, ${content.cover.to})`}
+      >
+        <img
+          src={content.image}
+          alt={content.imageAlt}
+          loading="eager"
+          decoding="async"
+          transition:name={`cover-${content.slug}`}
+          class="absolute inset-0 size-full object-cover"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent"></div>
+      </div>
+    </header>
+
+    <!-- Cuerpo + ficha lateral -->
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div class="prose-editorial mx-auto w-full max-w-2xl">
+        {
+          content.body.map((block) =>
+            block.type === 'heading' ? (
+              <h2>{block.text}</h2>
+            ) : block.type === 'quote' ? (
+              <blockquote>
+                {block.text}
+                <cite>— {block.cite}</cite>
+              </blockquote>
+            ) : (
+              <p>{block.text}</p>
+            ),
+          )
+        }
+
+        <div class="mt-12 flex flex-wrap gap-2 border-t border-line pt-6">
+          {
+            content.tags.map((tag) => (
+              <a
+                href={`/catalogo?q=${encodeURIComponent(tag)}`}
+                class="rounded-full border border-line bg-paper-card px-3 py-1.5 text-xs text-ink-soft transition-colors duration-200 hover:border-brand hover:text-brand"
+                >#{tag}</a
+              >
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="h-fit space-y-6 lg:sticky lg:top-28">
+        <div class="rounded-xl border border-line bg-paper-card p-6 shadow-card">
+          <h2 class="text-[0.7rem] font-bold tracking-[0.18em] text-ink uppercase">Ficha</h2>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div>
+              <dt class="text-xs text-ink-soft">Sección</dt>
+              <dd class="mt-0.5 font-semibold">{category?.name}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-soft">Formato</dt>
+              <dd class="mt-0.5 font-semibold">{typeLabel[content.type] ?? content.type}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-soft">Colección</dt>
+              <dd class="mt-0.5 font-semibold">{series?.name ?? '—'}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-soft">Estado</dt>
+              <dd class="mt-0.5 flex items-center gap-2 font-semibold">
+                <span class="size-2 rounded-full" style={`background-color: ${status?.color ?? '#6b7280'}`} aria-hidden="true"></span>
+                {status?.name ?? content.status}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-soft">Publicado</dt>
+              <dd class="mt-0.5 font-semibold">{formatDate(content.publishedAt)}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-soft">Identificador</dt>
+              <dd class="mt-0.5 font-mono text-xs">{content.id}</dd>
+            </div>
+          </dl>
+          <a
+            href={jsonUrl}
+            class="mt-6 block rounded-lg bg-brand-soft px-3 py-2.5 text-center text-xs font-semibold text-brand transition-colors hover:bg-amber-200"
+            >Ver este contenido como JSON ↗</a
+          >
+        </div>
+
+        {author && (
+          <div class="rounded-xl border border-line bg-paper-card p-6">
+            <h2 class="text-[0.7rem] font-bold tracking-[0.18em] text-ink uppercase">La autora</h2>
+            <div class="mt-4 flex items-center gap-3">
+              <span
+                class="grid size-10 place-items-center rounded-full bg-ink font-display font-bold text-paper"
+                aria-hidden="true">{author.avatar}</span
+              >
+              <div>
+                <p class="text-sm font-semibold">{author.name}</p>
+                <p class="text-xs text-ink-soft">{author.role}</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-soft">{author.bio}</p>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  <!-- Relacionados -->
+  {
+    related.length > 0 && (
+      <section class="mx-auto max-w-6xl border-t border-line px-5 pt-14 sm:px-8">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Sigue leyendo</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold sm:text-4xl">Relacionados</h2>
+          </div>
+          <a href={`/catalogo?category=${content.category}`} class="text-sm font-semibold text-brand hover:underline"
+            >Ver sección →</a
+          >
+        </div>
+        <div class="mt-9 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          {related.map((item) => (
+            <ContentCard item={item} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('#copiar');
+    button?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        button.textContent = '¡Enlace copiado!';
+      } catch {
+        button.textContent = 'No se pudo copiar';
+      }
+      setTimeout(() => (button.textContent = 'Copiar enlace'), 2000);
+    });
+
+    // Barra de progreso de lectura
+    const barra = document.querySelector<HTMLElement>('#progreso-lectura');
+    const actualizarProgreso = () => {
+      if (!barra) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const altura = document.documentElement.scrollHeight - window.innerHeight;
+      const progreso = altura > 0 ? Math.min(100, Math.max(0, (scrollTop / altura) * 100)) : 0;
+      barra.style.width = `${progreso}%`;
+      barra.setAttribute('aria-valuenow', String(Math.round(progreso)));
+    };
+    actualizarProgreso();
+    window.addEventListener('scroll', actualizarProgreso, { passive: true });
+    window.addEventListener('resize', actualizarProgreso);
+  </script>
+</BaseLayout>

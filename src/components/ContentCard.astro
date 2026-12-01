@@ -1,0 +1,141 @@
+---
+import type { Content } from '../lib/types';
+import { formatDate, getAuthor, getCategory, getStatus, typeLabel } from '../lib/api';
+
+interface Props {
+  item: Content;
+  variant?: 'default' | 'featured';
+}
+
+const { item, variant = 'default' } = Astro.props;
+const [author, category, status] = await Promise.all([
+  getAuthor(item.authorId),
+  getCategory(item.category),
+  getStatus(item.status),
+]);
+const searchIndex = `${item.title} ${item.excerpt} ${item.tags.join(' ')} ${item.body.map((block) => block.text).join(' ')} ${item.category} ${status?.name ?? ''} ${typeLabel[item.type] ?? item.type} ${author?.name ?? ''}`;
+const isFeatured = variant === 'featured';
+---
+
+<article
+  class:list={[
+    'group reveal-item is-visible transition-all duration-300 ease-out hover:-translate-y-1.5',
+    isFeatured && 'grid gap-6 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10',
+  ]}
+  data-category={item.category}
+  data-type={item.type}
+  data-featured={String(item.featured)}
+  data-date={item.publishedAt}
+  data-title={item.title}
+  data-minutes={item.readingMinutes}
+  data-series={item.seriesId}
+  data-status={item.status}
+  data-search={searchIndex}
+>
+  <a
+    href={`/contenido/${item.slug}`}
+    class:list={[
+      'block focus-visible:rounded-xl',
+      isFeatured && 'md:order-2',
+    ]}
+    aria-label={`Leer: ${item.title}`}
+  >
+    <div
+      class:list={[
+        'cover-grain relative overflow-hidden rounded-xl shadow-card transition-all duration-500 group-hover:shadow-xl',
+        isFeatured ? 'aspect-[16/10]' : 'aspect-[16/10] sm:aspect-[15/9]',
+      ]}
+      style={`background-image: linear-gradient(135deg, ${item.cover.from}, ${item.cover.to})`}
+    >
+      <img
+        src={item.image}
+        alt={item.imageAlt}
+        loading="lazy"
+        decoding="async"
+        transition:name={`cover-${item.slug}`}
+        class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent"></div>
+      {
+        item.status !== 'published' && (
+          <span
+            class="absolute top-4 left-4 rounded-full px-3 py-1 text-[0.65rem] font-bold tracking-wide text-white"
+            style={`background-color: ${status?.color ?? '#6b7280'}`}
+          >
+            {status?.name ?? item.status}
+          </span>
+        )
+      }
+      <span
+        class="absolute bottom-4 left-4 rounded-full bg-paper-card/95 px-3 py-1 text-[0.65rem] font-bold tracking-[0.12em] text-ink uppercase"
+        >{category?.name ?? item.category}</span
+      >
+      <span
+        class="absolute right-4 bottom-4 rounded-full border border-white/40 bg-black/20 px-3 py-1 text-[0.65rem] font-semibold tracking-wide text-white backdrop-blur-sm"
+        >{typeLabel[item.type] ?? item.type}</span
+      >
+    </div>
+  </a>
+
+  <div class:list={[isFeatured ? 'md:order-1' : 'pt-5']}>
+    {
+      isFeatured && (
+        <p class="mb-3 text-xs font-bold tracking-[0.18em] text-brand uppercase">
+          Portada · {typeLabel[item.type] ?? item.type}
+        </p>
+      )
+    }
+    <h3
+      transition:name={`title-${item.slug}`}
+      class:list={[
+        'font-display leading-tight tracking-tight transition-colors group-hover:text-brand',
+        isFeatured ? 'text-3xl sm:text-4xl lg:text-[2.75rem]' : 'text-xl sm:text-2xl',
+      ]}
+    >
+      <a href={`/contenido/${item.slug}`} class="hover:text-brand">{item.title}</a>
+    </h3>
+    <p
+      class:list={[
+        'mt-3 leading-relaxed text-ink-soft',
+        isFeatured ? 'text-base sm:text-lg' : 'line-clamp-3 text-sm',
+      ]}
+    >
+      {item.excerpt}
+    </p>
+
+    {
+      isFeatured && (
+        <div class="mt-5 flex flex-wrap gap-2">
+          {item.tags.map((tag) => (
+            <span class="rounded-full border border-line bg-paper-card px-3 py-1 text-xs text-ink-soft">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    <div
+      class:list={[
+        'mt-5 flex items-center gap-3 border-t border-line pt-4',
+        isFeatured ? 'mt-7' : '',
+      ]}
+    >
+      <span
+        class="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft font-display text-sm font-bold text-brand"
+        aria-hidden="true">{author?.avatar ?? 'EM'}</span
+      >
+      <div class="min-w-0 text-xs">
+        <p class="truncate font-semibold">{author?.name ?? 'Equipo editorial'}</p>
+        <p class="mt-0.5 truncate text-ink-soft">
+          {formatDate(item.publishedAt)} · {item.readingMinutes} min de lectura
+        </p>
+      </div>
+      <span
+        class="ml-auto text-xl text-ink-soft transition-all duration-300 group-hover:translate-x-2 group-hover:text-brand"
+        aria-hidden="true">→</span
+      >
+    </div>
+  </div>
+</article>

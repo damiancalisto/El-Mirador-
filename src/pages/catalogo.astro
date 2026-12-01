@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import { getCategoriesWithCounts, getContents, getSeries, typeLabel } from '../lib/api';
+
+const [items, categories, series] = await Promise.all([
+  getContents(),
+  getCategoriesWithCounts(),
+  getSeries(),
+]);
+
+const types = [...new Set(items.map((item) => item.type))].map((type) => ({
+  slug: type,
+  name: typeLabel[type] ?? type,
+}));
+---
+
+<BaseLayout title="Catálogo" description="Consulta y filtra todo el catálogo de contenidos de El Mirador." activeNav="catalogo">
+  <section class="border-b border-line bg-paper-card">
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+      <p class="text-xs font-bold tracking-[0.22em] text-brand uppercase">Biblioteca editorial</p>
+      <h1 class="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Catálogo</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+        {items.length} contenidos digitales para explorar. Filtra por sección, formato o palabra clave;
+        los resultados se consultan en tiempo real sobre la misma fuente JSON.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+    <!-- Barra de filtros -->
+    <form
+      id="filtros"
+      class="grid gap-4 rounded-xl border border-line bg-paper-card p-5 shadow-card sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto] lg:items-end"
+      role="search"
+    >
+      <label class="block">
+        <span class="mb-2 block text-[0.7rem] font-bold tracking-[0.16em] text-ink-soft uppercase">Buscar</span>
+        <span class="relative block">
+          <span class="absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-soft" aria-hidden="true">⌕</span>
+          <input
+            id="buscar"
+            name="q"
+            type="search"
+            placeholder="Título, tema o etiqueta…"
+            autocomplete="off"
+            class="w-full rounded-lg border border-line bg-paper py-2.5 pr-3 pl-10 text-sm outline-none transition-colors placeholder:text-ink-soft/70 focus:border-brand"
+          />
+        </span>
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-[0.7rem] font-bold tracking-[0.16em] text-ink-soft uppercase">Sección</span>
+        <select
+          id="categoria"
+          name="category"
+          class="w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-brand"
+        >
+          <option value="">Todas las secciones</option>
+          {
+            categories.map((category) => (
+              <option value={category.slug}>{category.name} ({category.count})</option>
+            ))
+          }
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-[0.7rem] font-bold tracking-[0.16em] text-ink-soft uppercase">Colección</span>
+        <select
+          id="coleccion"
+          name="series"
+          class="w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-brand"
+        >
+          <option value="">Todas las colecciones</option>
+          {
+            series.map((item) => (
+              <option value={item.id}>{item.name} ({item.count})</option>
+            ))
+          }
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-[0.7rem] font-bold tracking-[0.16em] text-ink-soft uppercase">Formato</span>
+        <select
+          id="formato"
+          name="type"
+          class="w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-brand"
+        >
+          <option value="">Todos los formatos</option>
+          {
+            types.map((type) => (
+              <option value={type.slug}>{type.name}</option>
+            ))
+          }
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="mb-2 block text-[0.7rem] font-bold tracking-[0.16em] text-ink-soft uppercase">Ordenar</span>
+        <select
+          id="orden"
+          class="w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm outline-none focus:border-brand"
+        >
+          <option value="recientes">Más recientes</option>
+          <option value="antiguos">Más antiguos</option>
+          <option value="titulo">Por título (A-Z)</option>
+          <option value="lectura">Menor tiempo de lectura</option>
+        </select>
+      </label>
+
+      <button
+        id="limpiar"
+        type="button"
+        class="rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand hover:text-brand"
+        >Limpiar</button
+      >
+    </form>
+
+    <div class="mt-8 flex items-center justify-between border-b border-line pb-4">
+      <p class="text-sm text-ink-soft" aria-live="polite">
+        <strong id="total" class="font-display text-xl text-ink">{items.length}</strong>
+        {items.length === 1 ? ' resultado' : ' resultados'}
+      </p>
+      <a href="/api/contents.json" class="text-xs font-semibold tracking-wide text-brand hover:underline"
+        >Ver respuesta JSON ↗</a
+      >
+    </div>
+
+    <!-- Tarjetas renderizadas en el build; el script las filtra en el cliente -->
+    <div id="resultados" class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => <ContentCard item={item} />)}
+    </div>
+
+    <div id="vacio" class="hidden py-20 text-center">
+      <p class="font-display text-4xl text-brand">No hay resultados</p>
+      <p class="mt-3 text-ink-soft">Prueba con otra palabra clave o quita algún filtro.</p>
+      <button
+        id="vacio-limpiar"
+        type="button"
+        class="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:bg-brand"
+        >Limpiar filtros</button
+      >
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#filtros')!;
+    const grid = document.querySelector<HTMLElement>('#resultados')!;
+    const empty = document.querySelector<HTMLElement>('#vacio')!;
+    const search = document.querySelector<HTMLInputElement>('#buscar')!;
+    const category = document.querySelector<HTMLSelectElement>('#categoria')!;
+    const collection = document.querySelector<HTMLSelectElement>('#coleccion')!;
+    const type = document.querySelector<HTMLSelectElement>('#formato')!;
+    const order = document.querySelector<HTMLSelectElement>('#orden')!;
+    const total = document.querySelector<HTMLElement>('#total')!;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('article[data-search]'));
+
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    // Lee los filtros compartidos por URL (p. ej. /catalogo?category=ciencia).
+    const params = new URLSearchParams(window.location.search);
+    search.value = params.get('q') ?? '';
+    category.value = params.get('category') ?? '';
+    collection.value = params.get('series') ?? '';
+    type.value = params.get('type') ?? '';
+
+    function apply() {
+      const query = normalize(search.value.trim());
+      let count = 0;
+      const visibleCards: HTMLElement[] = [];
+
+      for (const card of cards) {
+        const matches =
+          (!query || normalize(card.dataset.search ?? '').includes(query)) &&
+          (!category.value || card.dataset.category === category.value) &&
+          (!collection.value || card.dataset.series === collection.value) &&
+          (!type.value || card.dataset.type === type.value);
+
+        const wasHidden = card.classList.contains('hidden');
+        card.classList.toggle('hidden', !matches);
+
+        if (matches) {
+          count += 1;
+          visibleCards.push(card);
+          if (wasHidden) {
+            // Prepara el estado inicial y anima la aparición escalonada.
+            card.classList.remove('is-visible');
+            card.style.transitionDelay = `${(visibleCards.length - 1) * 50}ms`;
+            // Fuerza un reflow para que la transición se dispare.
+            void card.offsetWidth;
+            requestAnimationFrame(() => card.classList.add('is-visible'));
+          } else {
+            card.style.transitionDelay = '';
+          }
+        } else {
+          card.style.transitionDelay = '';
+          card.classList.remove('is-visible');
+        }
+      }
+
+      const sortValue = order.value;
+      cards
+        .slice()
+        .sort((a, b) => {
+          if (sortValue === 'antiguos') return (a.dataset.date ?? '').localeCompare(b.dataset.date ?? '');
+          if (sortValue === 'titulo') return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '', 'es');
+          if (sortValue === 'lectura') return Number(a.dataset.minutes ?? 0) - Number(b.dataset.minutes ?? 0);
+          return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '');
+        })
+        .forEach((card) => grid.appendChild(card));
+
+      total.textContent = String(count);
+      empty.classList.toggle('hidden', count !== 0);
+      grid.classList.toggle('hidden', count === 0);
+
+      const next = new URLSearchParams();
+      if (search.value.trim()) next.set('q', search.value.trim());
+      if (category.value) next.set('category', category.value);
+      if (collection.value) next.set('series', collection.value);
+      if (type.value) next.set('type', type.value);
+      const queryString = next.toString();
+      window.history.replaceState(null, '', queryString ? `?${queryString}` : window.location.pathname);
+    }
+
+    function clear() {
+      search.value = '';
+      category.value = '';
+      collection.value = '';
+      type.value = '';
+      order.value = 'recientes';
+      apply();
+    }
+
+    let debounce: ReturnType<typeof setTimeout>;
+    search.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(apply, 150);
+    });
+    category.addEventListener('change', apply);
+    collection.addEventListener('change', apply);
+    type.addEventListener('change', apply);
+    order.addEventListener('change', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    document.querySelector('#limpiar')!.addEventListener('click', clear);
+    document.querySelector('#vacio-limpiar')!.addEventListener('click', clear);
+
+    apply();
+  </script>
+</BaseLayout>

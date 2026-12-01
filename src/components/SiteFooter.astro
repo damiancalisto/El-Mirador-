@@ -1,0 +1,39 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t-4 border-brand bg-ink text-paper">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="grid size-9 place-items-center rounded-full bg-paper font-display text-lg text-ink"
+          >M</span
+        >
+        <span class="font-display text-2xl font-semibold text-paper">El Mirador</span>
+      </div>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/70">
+        Un espacio para leer con calma. Publicamos historias sobre tecnología, cultura, ciencia,
+        negocios, diseño y sociedad.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase">Explorar</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-paper/70">
+        <li><a class="transition-colors hover:text-amber-300" href="/">Inicio</a></li>
+        <li><a class="transition-colors hover:text-amber-300" href="/catalogo">Catálogo completo</a></li>
+        <li><a class="transition-colors hover:text-amber-300" href="/#categorias">Secciones</a></li>
+        <li><a class="transition-colors hover:text-amber-300" href="/#colecciones">Colecciones</a></li>
+        <li><a class="transition-colors hover:text-amber-300" href="/gestion">Gestión editorial</a></li>
+        <li><a class="transition-colors hover:text-amber-300" href="/login">Iniciar sesión</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-white/10 px-5 py-6 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+  >
+    <p>© {year} El Mirador. Hecho para leer despacio.</p>
+    <p>Fuente de datos: JSON local simulando una API externa.</p>
+  </div>
+</footer>

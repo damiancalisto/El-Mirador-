@@ -1,0 +1,1725 @@
+{
+  "meta": {
+    "api": "Mirador Editorial API",
+    "version": "1.1.0",
+    "generatedAt": "2026-12-01T08:30:00Z",
+    "total": 22,
+    "page": 1,
+    "perPage": 50,
+    "status": "ok"
+  },
+  "links": {
+    "self": "/api/contents.json",
+    "collection": "/catalogo",
+    "next": null
+  },
+  "included": {
+    "categories": [
+      {
+        "id": "tecnologia",
+        "name": "Tecnología",
+        "slug": "tecnologia",
+        "color": "#4f46e5",
+        "description": "Herramientas, plataformas y cultura digital."
+      },
+      {
+        "id": "cultura",
+        "name": "Cultura",
+        "slug": "cultura",
+        "color": "#be123c",
+        "description": "Libros, cine, música y artes."
+      },
+      {
+        "id": "ciencia",
+        "name": "Ciencia",
+        "slug": "ciencia",
+        "color": "#0f766e",
+        "description": "Investigación, clima y salud."
+      },
+      {
+        "id": "negocios",
+        "name": "Negocios",
+        "slug": "negocios",
+        "color": "#b45309",
+        "description": "Economía, trabajo y emprendimiento."
+      },
+      {
+        "id": "diseno",
+        "name": "Diseño",
+        "slug": "diseno",
+        "color": "#7c3aed",
+        "description": "Interfaz, tipografía y editorial."
+      },
+      {
+        "id": "sociedad",
+        "name": "Sociedad",
+        "slug": "sociedad",
+        "color": "#0369a1",
+        "description": "Ciudades, educación y vida pública."
+      }
+    ],
+    "authors": [
+      {
+        "id": "aut-1",
+        "name": "Elena Vargas",
+        "role": "Editora jefa",
+        "avatar": "EV",
+        "bio": "Periodista cultural con quince años dirigiendo equipos editoriales."
+      },
+      {
+        "id": "aut-2",
+        "name": "Mateo Ríos",
+        "role": "Redactor de tecnología",
+        "avatar": "MR",
+        "bio": "Cubre inteligencia artificial, software libre y privacidad digital."
+      },
+      {
+        "id": "aut-3",
+        "name": "Lucía Ferrer",
+        "role": "Crítica cultural",
+        "avatar": "LF",
+        "bio": "Escribe sobre literatura, cine y las formas de la crítica."
+      },
+      {
+        "id": "aut-4",
+        "name": "Andrés Solano",
+        "role": "Analista de datos",
+        "avatar": "AS",
+        "bio": "Traduce números complejos en historias comprensibles."
+      },
+      {
+        "id": "aut-5",
+        "name": "Noa Beltrán",
+        "role": "Diseñadora editorial",
+        "avatar": "NB",
+        "bio": "Investiga tipografía, maquetación y sistemas visuales."
+      }
+    ],
+    "tags": [
+      {
+        "id": "tag-01",
+        "name": "IA",
+        "slug": "ia",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-02",
+        "name": "modelos locales",
+        "slug": "modelos-locales",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-03",
+        "name": "privacidad",
+        "slug": "privacidad",
+        "color": "#0f766e"
+      },
+      {
+        "id": "tag-04",
+        "name": "urbanismo",
+        "slug": "urbanismo",
+        "color": "#b45309"
+      },
+      {
+        "id": "tag-05",
+        "name": "ciudades",
+        "slug": "ciudades",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "tag-06",
+        "name": "movilidad",
+        "slug": "movilidad",
+        "color": "#0369a1"
+      },
+      {
+        "id": "tag-07",
+        "name": "tipografía",
+        "slug": "tipografia",
+        "color": "#65a30d"
+      },
+      {
+        "id": "tag-08",
+        "name": "diseño editorial",
+        "slug": "diseno-editorial",
+        "color": "#db2777"
+      },
+      {
+        "id": "tag-09",
+        "name": "entrevistas",
+        "slug": "entrevistas",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-10",
+        "name": "clima",
+        "slug": "clima",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-11",
+        "name": "datos",
+        "slug": "datos",
+        "color": "#0f766e"
+      },
+      {
+        "id": "tag-12",
+        "name": "libros",
+        "slug": "libros",
+        "color": "#b45309"
+      },
+      {
+        "id": "tag-13",
+        "name": "atención",
+        "slug": "atencion",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "tag-14",
+        "name": "hábitos",
+        "slug": "habitos",
+        "color": "#0369a1"
+      },
+      {
+        "id": "tag-15",
+        "name": "economía",
+        "slug": "economia",
+        "color": "#65a30d"
+      },
+      {
+        "id": "tag-16",
+        "name": "plataformas",
+        "slug": "plataformas",
+        "color": "#db2777"
+      },
+      {
+        "id": "tag-17",
+        "name": "trabajo",
+        "slug": "trabajo",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-18",
+        "name": "UX",
+        "slug": "ux",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-19",
+        "name": "interfaces",
+        "slug": "interfaces",
+        "color": "#0f766e"
+      },
+      {
+        "id": "tag-20",
+        "name": "bibliotecas",
+        "slug": "bibliotecas",
+        "color": "#b45309"
+      },
+      {
+        "id": "tag-21",
+        "name": "comunidad",
+        "slug": "comunidad",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "tag-22",
+        "name": "lectura",
+        "slug": "lectura",
+        "color": "#0369a1"
+      },
+      {
+        "id": "tag-23",
+        "name": "periodismo",
+        "slug": "periodismo",
+        "color": "#65a30d"
+      },
+      {
+        "id": "tag-24",
+        "name": "transparencia",
+        "slug": "transparencia",
+        "color": "#db2777"
+      },
+      {
+        "id": "tag-25",
+        "name": "diseño",
+        "slug": "diseno",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-26",
+        "name": "historia",
+        "slug": "historia",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-27",
+        "name": "agricultura",
+        "slug": "agricultura",
+        "color": "#0f766e"
+      },
+      {
+        "id": "tag-28",
+        "name": "biodiversidad",
+        "slug": "biodiversidad",
+        "color": "#b45309"
+      },
+      {
+        "id": "tag-29",
+        "name": "revistas",
+        "slug": "revistas",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "tag-30",
+        "name": "impresión",
+        "slug": "impresion",
+        "color": "#0369a1"
+      },
+      {
+        "id": "tag-31",
+        "name": "editorial",
+        "slug": "editorial",
+        "color": "#65a30d"
+      },
+      {
+        "id": "tag-32",
+        "name": "productividad",
+        "slug": "productividad",
+        "color": "#db2777"
+      },
+      {
+        "id": "tag-33",
+        "name": "gestión",
+        "slug": "gestion",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-34",
+        "name": "redacción",
+        "slug": "redaccion",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-35",
+        "name": "materiales",
+        "slug": "materiales",
+        "color": "#0f766e"
+      },
+      {
+        "id": "tag-36",
+        "name": "sostenibilidad",
+        "slug": "sostenibilidad",
+        "color": "#b45309"
+      },
+      {
+        "id": "tag-37",
+        "name": "escritura",
+        "slug": "escritura",
+        "color": "#7c3aed"
+      },
+      {
+        "id": "tag-38",
+        "name": "espacios",
+        "slug": "espacios",
+        "color": "#0369a1"
+      },
+      {
+        "id": "tag-39",
+        "name": "memoria",
+        "slug": "memoria",
+        "color": "#65a30d"
+      },
+      {
+        "id": "tag-40",
+        "name": "derechos",
+        "slug": "derechos",
+        "color": "#db2777"
+      },
+      {
+        "id": "tag-41",
+        "name": "cultura",
+        "slug": "cultura",
+        "color": "#4f46e5"
+      },
+      {
+        "id": "tag-42",
+        "name": "accesibilidad",
+        "slug": "accesibilidad",
+        "color": "#be123c"
+      },
+      {
+        "id": "tag-43",
+        "name": "ciencia",
+        "slug": "ciencia",
+        "color": "#0f766e"
+      }
+    ],
+    "series": [
+      {
+        "id": "ser-01",
+        "name": "Futuro próximo",
+        "slug": "futuro-proximo",
+        "color": "#4f46e5",
+        "description": "Tecnología y ciencia para entender lo que viene.",
+        "categoryIds": [
+          "tecnologia",
+          "ciencia"
+        ]
+      },
+      {
+        "id": "ser-02",
+        "name": "Ciudad abierta",
+        "slug": "ciudad-abierta",
+        "color": "#0369a1",
+        "description": "Barrios, movilidad y vida pública.",
+        "categoryIds": [
+          "sociedad"
+        ]
+      },
+      {
+        "id": "ser-03",
+        "name": "Oficios creativos",
+        "slug": "oficios-creativos",
+        "color": "#be123c",
+        "description": "Las personas y los procesos detrás de la cultura.",
+        "categoryIds": [
+          "cultura",
+          "diseno"
+        ]
+      },
+      {
+        "id": "ser-04",
+        "name": "Cifras y decisiones",
+        "slug": "cifras-y-decisiones",
+        "color": "#b45309",
+        "description": "Datos e historias para entender la economía.",
+        "categoryIds": [
+          "negocios"
+        ]
+      }
+    ],
+    "statuses": [
+      {
+        "id": "published",
+        "name": "Publicado",
+        "color": "#15803d",
+        "description": "Visible en el portal y en la API pública."
+      },
+      {
+        "id": "scheduled",
+        "name": "Programado",
+        "color": "#7c3aed",
+        "description": "Listo para publicar en una fecha futura."
+      },
+      {
+        "id": "draft",
+        "name": "Borrador",
+        "color": "#b45309",
+        "description": "Trabajo en curso, todavía no visible públicamente."
+      },
+      {
+        "id": "archived",
+        "name": "Archivado",
+        "color": "#6b7280",
+        "description": "Retirado del catálogo activo pero conservado."
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "cont-001",
+      "slug": "la-era-de-los-modelos-pequenos",
+      "title": "La era de los modelos pequeños: inteligencia artificial que cabe en tu bolsillo",
+      "excerpt": "Los modelos locales están dejando de ser una curiosidad técnica para convertirse en una herramienta cotidiana. Exploramos qué cambia cuando la IA deja de depender de la nube.",
+      "category": "tecnologia",
+      "type": "articulo",
+      "tags": [
+        "IA",
+        "modelos locales",
+        "privacidad"
+      ],
+      "authorId": "aut-2",
+      "publishedAt": "2026-11-28T09:00:00Z",
+      "readingMinutes": 8,
+      "featured": true,
+      "cover": {
+        "from": "#312e81",
+        "to": "#6366f1",
+        "glyph": "◇"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Durante años, la conversación sobre inteligencia artificial giró en torno a un mismo presupuesto: cuanto más grande el modelo, mejores los resultados. Esa idea empieza a matizarse. Una nueva generación de modelos compactos demuestra que es posible obtener capacidades sorprendentes con arquitecturas que caben en un teléfono."
+        },
+        {
+          "type": "heading",
+          "text": "Menos parámetros, más intención"
+        },
+        {
+          "type": "paragraph",
+          "text": "La clave no está solo en reducir el tamaño, sino en especializar. Un modelo entrenado para una tarea concreta puede superar a uno genérico diez veces mayor. Las empresas están adoptando este enfoque para resolver problemas concretos sin disparar el coste computacional."
+        },
+        {
+          "type": "quote",
+          "text": "El mejor modelo no es el que más sabe, sino el que mejor entiende el contexto en el que se usa.",
+          "cite": "Mateo Ríos"
+        },
+        {
+          "type": "paragraph",
+          "text": "El impacto es doble. Por un lado, la inferencia local mejora la privacidad: los datos no salen del dispositivo. Por otro, abre la puerta a aplicaciones que funcionan sin conexión, desde traductores hasta asistentes para trabajo de campo."
+        },
+        {
+          "type": "heading",
+          "text": "Lo que viene"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los próximos meses traerán hardware diseñado específicamente para estas cargas de trabajo. El reto ya no es únicamente técnico: también hay que repensar cómo diseñamos interfaces que transmitan confianza cuando la inteligencia vive al lado del usuario."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-01",
+        "tag-02",
+        "tag-03"
+      ],
+      "relatedIds": [
+        "cont-009",
+        "cont-014"
+      ],
+      "image": "/images/la-era-de-los-modelos-pequenos.jpg",
+      "imageAlt": "Imagen de portada del artículo: La era de los modelos pequeños: inteligencia artificial que cabe en tu bolsillo"
+    },
+    {
+      "id": "cont-002",
+      "slug": "la-ciudad-de-los-quinze-minutos",
+      "title": "La ciudad de los quince minutos y sus lecciones invisibles",
+      "excerpt": "El urbanismo de proximidad promete recuperar el barrio como unidad básica de vida. Pero su éxito depende de decisiones que no siempre aparecen en los planos.",
+      "category": "sociedad",
+      "type": "ensayo",
+      "tags": [
+        "urbanismo",
+        "ciudades",
+        "movilidad"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-11-24T11:30:00Z",
+      "readingMinutes": 6,
+      "featured": false,
+      "cover": {
+        "from": "#0c4a6e",
+        "to": "#0284c7",
+        "glyph": "⬡"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La idea es sencilla hasta volverse ambigua: todo lo esencial debería estar a quince minutos de casa. La propuesta ha recorrido ayuntamientos de medio mundo y se ha convertido en un eslogan tan popular como mal interpretado."
+        },
+        {
+          "type": "heading",
+          "text": "La proximidad no es solo distancia"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un barrio puede tener panadería, farmacia y colegio a diez minutos y seguir siendo inhóspito. La distancia física dice poco sobre la calidad del trayecto: sombras, aceras, cruces y espacios donde quedarse importan tanto como la ubicación de los servicios."
+        },
+        {
+          "type": "quote",
+          "text": "Medir quince minutos es fácil; medir si esos quince minutos merecen la pena es el verdadero trabajo.",
+          "cite": "Andrés Solano"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los casos más interesantes no son los que construyen infraestructuras nuevas, sino los que corrigen pequeñas fricciones: un banco en una plaza, un paso de peatones bien puesto, un local municipal que abre por la tarde."
+        },
+        {
+          "type": "heading",
+          "text": "Una pregunta mejor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Quizá el indicador útil no sea cuánto tardas en llegar, sino cuántas cosas puedes hacer sin planificarlas. La espontaneidad es la verdadera señal de un barrio vivo."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-02",
+      "tagIds": [
+        "tag-04",
+        "tag-05",
+        "tag-06"
+      ],
+      "relatedIds": [
+        "cont-010",
+        "cont-019"
+      ],
+      "image": "/images/la-ciudad-de-los-quinze-minutos.jpg",
+      "imageAlt": "Imagen de portada del artículo: La ciudad de los quince minutos y sus lecciones invisibles"
+    },
+    {
+      "id": "cont-003",
+      "slug": "entrevista-con-una-disenadora-de-tipos",
+      "title": "Entrevista: «Una tipografía es una forma de pensar en voz alta»",
+      "excerpt": "Noa Beltrán diseña familias tipográficas para pantallas cansadas. Hablamos sobre ritmo, legibilidad y por qué el diseño editorial sigue siendo un oficio lento.",
+      "category": "diseno",
+      "type": "entrevista",
+      "tags": [
+        "tipografía",
+        "diseño editorial",
+        "entrevistas"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-11-20T10:00:00Z",
+      "readingMinutes": 7,
+      "featured": true,
+      "cover": {
+        "from": "#5b21b6",
+        "to": "#a855f7",
+        "glyph": "Aa"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Noa Beltrán trabaja con una libreta de tapas grises donde anota cada decisión que toma. «Si no puedo explicar por qué he cambiado una coma —dice—, todavía no he terminado»."
+        },
+        {
+          "type": "heading",
+          "text": "Sobre la lentitud"
+        },
+        {
+          "type": "paragraph",
+          "text": "Su último proyecto tardó dos años. «Una familia tipográfica no se dibuja: se convive con ella. La ves en un cartel, en un móvil a las tres de la mañana, en una impresión con tinta barata. Cada contexto te corrige»."
+        },
+        {
+          "type": "quote",
+          "text": "La legibilidad no es una propiedad de la letra, es una conversación entre la letra, el soporte y quien la lee.",
+          "cite": "Noa Beltrán"
+        },
+        {
+          "type": "paragraph",
+          "text": "Beltrán defiende que el diseño editorial debe parecerse más a la artesanía que a la producción industrial. No por romanticismo, sino por rigor: las prisas se notan en el kerning, en el interlineado, en el espacio en blanco."
+        },
+        {
+          "type": "heading",
+          "text": "Consejos para leer mejor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Su recomendación es casi cirugía: reducir el ancho de línea, aumentar el espacio entre líneas y dejar respiro a los márgenes. «El texto agradece el silencio alrededor»."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-07",
+        "tag-08",
+        "tag-09"
+      ],
+      "relatedIds": [
+        "cont-007",
+        "cont-017"
+      ],
+      "image": "/images/entrevista-con-una-disenadora-de-tipos.jpg",
+      "imageAlt": "Imagen de portada del artículo: Entrevista: «Una tipografía es una forma de pensar en voz alta»"
+    },
+    {
+      "id": "cont-004",
+      "slug": "el-mapa-del-calor-en-las-urbes",
+      "title": "El mapa del calor: cómo se mide una ola de calor en una ciudad",
+      "excerpt": "Los termómetros oficiales cuentan solo una parte de la historia. Una red de sensores baratos está revelando las desigualdades térmicas de nuestros barrios.",
+      "category": "ciencia",
+      "type": "articulo",
+      "tags": [
+        "clima",
+        "datos",
+        "ciudades"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-11-17T08:15:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "cover": {
+        "from": "#7c2d12",
+        "to": "#ea580c",
+        "glyph": "△"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Una estación meteorológica oficial puede estar a varios kilómetros del lugar donde vives. En verano, esa distancia se traduce en varios grados de diferencia. El asfalto, la falta de árboles y la altura de los edificios crean microclimas que los promedios nacionales no ven."
+        },
+        {
+          "type": "heading",
+          "text": "Sensores en cada esquina"
+        },
+        {
+          "type": "paragraph",
+          "text": "Proyectos ciudadanos están desplegando sensores de bajo coste en paradas de autobús, patios de colegio y azoteas. Los datos, todavía imperfectos, permiten identificar zonas donde el calor se acumula durante la noche."
+        },
+        {
+          "type": "quote",
+          "text": "La temperatura media de una ciudad es un número cómodo; la temperatura de tu calle es un número útil.",
+          "cite": "Andrés Solano"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los primeros resultados coinciden con lo que muchas personas ya sabían: los barrios con menos vegetación sufren más. La novedad es poder demostrarlo con series temporales y llevar ese evidencia a una reunión de urbanismo."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-10",
+        "tag-11",
+        "tag-05"
+      ],
+      "relatedIds": [
+        "cont-011",
+        "cont-015"
+      ],
+      "image": "/images/el-mapa-del-calor-en-las-urbes.jpg",
+      "imageAlt": "Imagen de portada del artículo: El mapa del calor: cómo se mide una ola de calor en una ciudad"
+    },
+    {
+      "id": "cont-005",
+      "slug": "manual-de-lectura-lenta",
+      "title": "Manual de lectura lenta para tiempos rápidos",
+      "excerpt": "Leer más no significa leer mejor. Una guía práctica para recuperar la atención en un ecosistema diseñado para interrumpirnos.",
+      "category": "cultura",
+      "type": "guia",
+      "tags": [
+        "libros",
+        "atención",
+        "hábitos"
+      ],
+      "authorId": "aut-3",
+      "publishedAt": "2026-11-12T16:00:00Z",
+      "readingMinutes": 6,
+      "featured": false,
+      "cover": {
+        "from": "#831843",
+        "to": "#e11d48",
+        "glyph": "❧"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La lectura lenta no es una técnica de productividad. Es una forma de devolver al texto el tiempo que necesita para decir algo. Consiste, sobre todo, en aceptar que una página puede merecer media hora."
+        },
+        {
+          "type": "heading",
+          "text": "Tres gestos concretos"
+        },
+        {
+          "type": "paragraph",
+          "text": "Primero: lee con un lápiz. Subrayar obliga a decidir. Segundo: anota al margen una pregunta en lugar de un resumen. Tercero: cuando una frase te detenga, vuelve atrás en lugar de avanzar."
+        },
+        {
+          "type": "quote",
+          "text": "Subrayar es una conversación con el autor; copiar es solo un acto de fe.",
+          "cite": "Lucía Ferrer"
+        },
+        {
+          "type": "paragraph",
+          "text": "El objetivo no es recordarlo todo, sino cambiar la manera en que se te forman las ideas. La lectura lenta deja menos páginas y más preguntas."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-12",
+        "tag-13",
+        "tag-14"
+      ],
+      "relatedIds": [
+        "cont-008",
+        "cont-012"
+      ],
+      "image": "/images/manual-de-lectura-lenta.jpg",
+      "imageAlt": "Imagen de portada del artículo: Manual de lectura lenta para tiempos rápidos"
+    },
+    {
+      "id": "cont-006",
+      "slug": "la-nueva-economia-de-los-creadores",
+      "title": "La nueva economía de los creadores: entre la libertad y la precariedad",
+      "excerpt": "Las plataformas prometen autonomía, pero sus reglas escriben el guion. Analizamos los números detrás del oficio digital.",
+      "category": "negocios",
+      "type": "articulo",
+      "tags": [
+        "economía",
+        "plataformas",
+        "trabajo"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-11-08T09:45:00Z",
+      "readingMinutes": 9,
+      "featured": true,
+      "cover": {
+        "from": "#78350f",
+        "to": "#d97706",
+        "glyph": "◈"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La promesa del creador independiente es tentadora: ser tu propio jefe, trabajar desde cualquier lugar y vivir de lo que haces. La realidad, vista desde los datos, es más matizada."
+        },
+        {
+          "type": "heading",
+          "text": "Ingresos concentrados"
+        },
+        {
+          "type": "paragraph",
+          "text": "Una minoría de cuentas concentra la mayor parte de los ingresos del ecosistema. Para el resto, la actividad se reparte entre varias fuentes pequeñas y un calendario de publicación que no admite vacaciones."
+        },
+        {
+          "type": "quote",
+          "text": "La independencia es real cuando puedes permitirte decir no a una plataforma.",
+          "cite": "Elena Vargas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los creadores más sostenibles no son los que más publican, sino los que construyen activos propios: una lista de correo, un archivo, una comunidad que no depende de un algoritmo."
+        },
+        {
+          "type": "heading",
+          "text": "Señales de salud"
+        },
+        {
+          "type": "paragraph",
+          "text": "Diversificar canales, entender las métricas que importan y separar el trabajo de la identidad son las tres prácticas que aparecen una y otra vez en las entrevistas."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-04",
+      "tagIds": [
+        "tag-15",
+        "tag-16",
+        "tag-17"
+      ],
+      "relatedIds": [
+        "cont-013",
+        "cont-018"
+      ],
+      "image": "/images/la-nueva-economia-de-los-creadores.jpg",
+      "imageAlt": "Imagen de portada del artículo: La nueva economía de los creadores: entre la libertad y la precariedad"
+    },
+    {
+      "id": "cont-007",
+      "slug": "diseno-de-interfaces-que-resetan-la-atencion",
+      "title": "Diseñar interfaces que devuelvan la atención",
+      "excerpt": "No toda interactividad es buena noticia. Proponemos principios para construir productos que pidan menos, no más.",
+      "category": "diseno",
+      "type": "opinion",
+      "tags": [
+        "UX",
+        "interfaces",
+        "atención"
+      ],
+      "authorId": "aut-5",
+      "publishedAt": "2026-11-04T12:20:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "cover": {
+        "from": "#1e1b4b",
+        "to": "#8b5cf6",
+        "glyph": "▣"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Cada notificación, cada banner y cada animación compiten por el mismo recurso limitado: la atención de quien usa el producto. Diseñar bien significa saber renunciar a parte de esa competencia."
+        },
+        {
+          "type": "heading",
+          "text": "Menos estímulos, más señales"
+        },
+        {
+          "type": "paragraph",
+          "text": "Una interfaz clara no es necesariamente vacía. Es una interfaz donde lo importante destaca porque el resto sabe estar en segundo plano. La jerarquía visual es una forma de respeto."
+        },
+        {
+          "type": "quote",
+          "text": "Si todo llama la atención, nada la consigue.",
+          "cite": "Noa Beltrán"
+        },
+        {
+          "type": "paragraph",
+          "text": "Proponemos tres reglas: una acción principal por pantalla, movimiento solo cuando explique un cambio y silencio predeterminado. Son decisiones pequeñas que se acumulan."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-18",
+        "tag-19",
+        "tag-13"
+      ],
+      "relatedIds": [
+        "cont-003",
+        "cont-017"
+      ],
+      "image": "/images/diseno-de-interfaces-que-resetan-la-atencion.jpg",
+      "imageAlt": "Imagen de portada del artículo: Diseñar interfaces que devuelvan la atención"
+    },
+    {
+      "id": "cont-008",
+      "slug": "la-biblioteca-que-no-presta-libros",
+      "title": "La biblioteca que no presta libros (y por qué funciona)",
+      "excerpt": "En un barrio de Lisboa, una biblioteca ha cambiado el préstamo por el encuentro. El resultado sorprende a sus propios responsables.",
+      "category": "cultura",
+      "type": "noticia",
+      "tags": [
+        "bibliotecas",
+        "comunidad",
+        "lectura"
+      ],
+      "authorId": "aut-3",
+      "publishedAt": "2026-10-30T10:10:00Z",
+      "readingMinutes": 4,
+      "featured": false,
+      "cover": {
+        "from": "#164e63",
+        "to": "#06b6d4",
+        "glyph": "▤"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La Biblioteca do Encontro abrió hace dos años con una decisión polémica: no prestar libros. Los ejemplares se quedan, se leen allí y se comentan en voz alta."
+        },
+        {
+          "type": "heading",
+          "text": "Un espacio para quedarse"
+        },
+        {
+          "type": "paragraph",
+          "text": "La afluencia creció un 40 % en el primer año. Los responsables atribuyen el cambio a algo tan simple como retirar los mostradores y poner mesas grandes."
+        },
+        {
+          "type": "quote",
+          "text": "La gente no venía por los libros. Veníamos por un sitio donde estar sin comprar nada.",
+          "cite": "Una lectora habitual"
+        },
+        {
+          "type": "paragraph",
+          "text": "El modelo se ha replicado en tres ciudades más. La pregunta abierta es si puede sobrevivir sin financiación pública estable."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-20",
+        "tag-21",
+        "tag-22"
+      ],
+      "relatedIds": [
+        "cont-005",
+        "cont-012"
+      ],
+      "image": "/images/la-biblioteca-que-no-presta-libros.jpg",
+      "imageAlt": "Imagen de portada del artículo: La biblioteca que no presta libros (y por qué funciona)"
+    },
+    {
+      "id": "cont-009",
+      "slug": "datos-abiertos-periodismo-con-fiabilidad",
+      "title": "Datos abiertos: la promesa cumplida (y pendiente) del periodismo",
+      "excerpt": "Los conjuntos de datos públicos han cambiado la forma de investigar. También han creado nuevas dependencias que conviene reconocer.",
+      "category": "tecnologia",
+      "type": "guia",
+      "tags": [
+        "datos",
+        "periodismo",
+        "transparencia"
+      ],
+      "authorId": "aut-2",
+      "publishedAt": "2026-10-25T14:00:00Z",
+      "readingMinutes": 7,
+      "featured": false,
+      "cover": {
+        "from": "#134e4a",
+        "to": "#14b8a6",
+        "glyph": "▦"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "El periodismo de datos dejó de ser una especialidad exótica. Hoy cualquier redacción pequeña puede descargar un CSV y encontrar una historia que antes habría requerido una filtración."
+        },
+        {
+          "type": "heading",
+          "text": "La primera pregunta es siempre la misma"
+        },
+        {
+          "type": "paragraph",
+          "text": "Antes de analizar conviene preguntar quién recogió el dato, con qué criterio y qué decide no incluir. Esa sospecha metodológica es el mejor anticuerpo contra las conclusiones cómodas."
+        },
+        {
+          "type": "quote",
+          "text": "Un dato abierto no es un dato verdadero: es un dato que puedes discutir.",
+          "cite": "Mateo Ríos"
+        },
+        {
+          "type": "paragraph",
+          "text": "La guía práctica: guarda siempre una copia, documenta la versión que usaste y publica tu propio código. La reproducibilidad es parte del resultado."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-11",
+        "tag-23",
+        "tag-24"
+      ],
+      "relatedIds": [
+        "cont-001",
+        "cont-014"
+      ],
+      "image": "/images/datos-abiertos-periodismo-con-fiabilidad.jpg",
+      "imageAlt": "Imagen de portada del artículo: Datos abiertos: la promesa cumplida (y pendiente) del periodismo"
+    },
+    {
+      "id": "cont-010",
+      "slug": "la-silla-que-cambio-la-oficina",
+      "title": "La silla que cambió la oficina: una historia del trabajo sentado",
+      "excerpt": "Un objeto aparentemente menor explica cómo entendemos la productividad, la jerarquía y el espacio de trabajo durante un siglo.",
+      "category": "sociedad",
+      "type": "ensayo",
+      "tags": [
+        "trabajo",
+        "diseño",
+        "historia"
+      ],
+      "authorId": "aut-5",
+      "publishedAt": "2026-10-19T09:30:00Z",
+      "readingMinutes": 6,
+      "featured": false,
+      "cover": {
+        "from": "#44403c",
+        "to": "#a8a29e",
+        "glyph": "▥"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La silla de oficina es un objeto cargado de supuestos. Su altura, su respaldo y su ruedas codifican una idea concreta de cómo debe trabajar un cuerpo."
+        },
+        {
+          "type": "heading",
+          "text": "Del escritorio al asiento"
+        },
+        {
+          "type": "paragraph",
+          "text": "A comienzos del siglo XX, la silla era un mueble doméstico adaptado al trabajo. Con la oficina moderna aparecieron el movimiento, la ergonomía y una nueva forma de medir el rendimiento."
+        },
+        {
+          "type": "quote",
+          "text": "Diseñamos sillas para personas que se suponía que nunca se levantaban.",
+          "cite": "Noa Beltrán"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hoy, cuando el debate se centra en sentarse menos, conviene mirar atrás: el problema nunca fue la silla, sino el diseño del trabajo que la rodeaba."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-02",
+      "tagIds": [
+        "tag-17",
+        "tag-25",
+        "tag-26"
+      ],
+      "relatedIds": [
+        "cont-002",
+        "cont-019"
+      ],
+      "image": "/images/la-silla-que-cambio-la-oficina.jpg",
+      "imageAlt": "Imagen de portada del artículo: La silla que cambió la oficina: una historia del trabajo sentado"
+    },
+    {
+      "id": "cont-011",
+      "slug": "semillas-para-un-futuro-mas-humedo",
+      "title": "Semillas para un futuro más húmedo: la ciencia detrás de la sequía",
+      "excerpt": "Investigadores de medio mundo catalogan variedades resistentes. Es un archivo vivo que podría decidir qué comemos en las próximas décadas.",
+      "category": "ciencia",
+      "type": "articulo",
+      "tags": [
+        "agricultura",
+        "biodiversidad",
+        "clima"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-10-14T11:00:00Z",
+      "readingMinutes": 8,
+      "featured": false,
+      "cover": {
+        "from": "#365314",
+        "to": "#84cc16",
+        "glyph": "❦"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Cuando un cultivo falla, la respuesta suele llegar tarde. Los bancos de semillas intentan adelantarse: conservan miles de variedades que quizá nunca se sembraron a escala industrial."
+        },
+        {
+          "type": "heading",
+          "text": "Un archivo que respira"
+        },
+        {
+          "type": "paragraph",
+          "text": "A diferencia de un archivo documental, este se germina cada cierto tiempo. Cada semilla debe permanecer viva, y esa exigencia convierte la conservación en una práctica continua."
+        },
+        {
+          "type": "quote",
+          "text": "Guardar una semilla es guardar una posibilidad, no un recuerdo.",
+          "cite": "Andrés Solano"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los ensayos en campo muestran que algunas variedades tradicionales toleran mejor el estrés hídrico. La ciencia ahora intenta entender por qué, antes de que esas características se pierdan."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-27",
+        "tag-28",
+        "tag-10"
+      ],
+      "relatedIds": [
+        "cont-004",
+        "cont-015"
+      ],
+      "image": "/images/semillas-para-un-futuro-mas-humedo.jpg",
+      "imageAlt": "Imagen de portada del artículo: Semillas para un futuro más húmedo: la ciencia detrás de la sequía"
+    },
+    {
+      "id": "cont-012",
+      "slug": "el-regreso-de-la-portada-de-papel",
+      "title": "El regreso de la portada de papel: por qué vuelve lo impreso",
+      "excerpt": "Revistas independientes reaparecen en quioscos con tiradas cortas y precios altos. Hablamos con sus editores sobre un público que quiere tocar lo que lee.",
+      "category": "cultura",
+      "type": "entrevista",
+      "tags": [
+        "revistas",
+        "impresión",
+        "editorial"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-10-08T13:15:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "cover": {
+        "from": "#9f1239",
+        "to": "#f43f5e",
+        "glyph": "▧"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Cada vez hay más revistas que se venden solo en papel. No son nostálgicas: son conscientes de que el objeto contribuye a la experiencia de lectura."
+        },
+        {
+          "type": "heading",
+          "text": "Tiradas cortas, lectores largos"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mil ejemplares bien distribuidos pueden sostener un proyecto editorial si la comunidad está dispuesta a pagar por él. El reto está en la logística, no en la demanda."
+        },
+        {
+          "type": "quote",
+          "text": "El papel no compite con la pantalla: ofrece otra manera de estar frente a una historia.",
+          "cite": "Elena Vargas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los editores coinciden en una frase que repiten como un mantra: hacer menos, hacerlo mejor y que se note al tacto."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-29",
+        "tag-30",
+        "tag-31"
+      ],
+      "relatedIds": [
+        "cont-005",
+        "cont-008"
+      ],
+      "image": "/images/el-regreso-de-la-portada-de-papel.jpg",
+      "imageAlt": "Imagen de portada del artículo: El regreso de la portada de papel: por qué vuelve lo impreso"
+    },
+    {
+      "id": "cont-013",
+      "slug": "economia-de-la-atencion-en-la-empresa",
+      "title": "La economía de la atención también llega a la empresa",
+      "excerpt": "Las organizaciones empiezan a medir el coste de las interrupciones. Los resultados no siempre son los esperados.",
+      "category": "negocios",
+      "type": "opinion",
+      "tags": [
+        "trabajo",
+        "productividad",
+        "gestión"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-10-02T08:00:00Z",
+      "readingMinutes": 4,
+      "featured": false,
+      "cover": {
+        "from": "#7e22ce",
+        "to": "#c084fc",
+        "glyph": "◐"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Se habla mucho de la atención del usuario y poco de la atención de quienes trabajan dentro de una organización. Es el mismo recurso, con un coste de oportunidad igual de real."
+        },
+        {
+          "type": "heading",
+          "text": "Medir para no invadir"
+        },
+        {
+          "type": "paragraph",
+          "text": "Algunas empresas han empezado a contar reuniones, canales y notificaciones. El objetivo no es vigilar, sino entender dónde se va el tiempo que nadie factura."
+        },
+        {
+          "type": "quote",
+          "text": "Una reunión que podía ser un correo cuesta más que un correo: cuesta la recuperación del hilo.",
+          "cite": "Elena Vargas"
+        },
+        {
+          "type": "paragraph",
+          "text": "La conclusión más útil es modesta: proteger franjas sin interrupciones rinde más que cualquier herramienta nueva."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-04",
+      "tagIds": [
+        "tag-17",
+        "tag-32",
+        "tag-33"
+      ],
+      "relatedIds": [
+        "cont-006",
+        "cont-018"
+      ],
+      "image": "/images/economia-de-la-atencion-en-la-empresa.jpg",
+      "imageAlt": "Imagen de portada del artículo: La economía de la atención también llega a la empresa"
+    },
+    {
+      "id": "cont-014",
+      "slug": "inteligencia-artificial-en-la-redaccion",
+      "title": "Guía para usar IA en una redacción sin perder la voz",
+      "excerpt": "La automatización ayuda con tareas repetitivas. El criterio, la verificación y el estilo siguen siendo territorio humano.",
+      "category": "tecnologia",
+      "type": "guia",
+      "tags": [
+        "IA",
+        "redacción",
+        "periodismo"
+      ],
+      "authorId": "aut-2",
+      "publishedAt": "2026-09-26T15:40:00Z",
+      "readingMinutes": 7,
+      "featured": false,
+      "cover": {
+        "from": "#1e3a8a",
+        "to": "#3b82f6",
+        "glyph": "✦"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La pregunta ya no es si una redacción debe usar inteligencia artificial, sino en qué partes del proceso. La respuesta sensata empieza por separar la mecánica del criterio."
+        },
+        {
+          "type": "heading",
+          "text": "Buenas tareas para delegar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Transcribir entrevistas, detectar duplicados, resumir documentación larga y generar variantes de titular son usos donde la herramienta ahorra tiempo sin decidir por nosotros."
+        },
+        {
+          "type": "quote",
+          "text": "La IA puede escribir una frase correcta; solo un periodista sabe si esa frase debe publicarse.",
+          "cite": "Mateo Ríos"
+        },
+        {
+          "type": "paragraph",
+          "text": "Antes de publicar, toda información generada debe verificarse con fuentes primarias. Y la voz del medio —ese detalle que distingue una pieza de otra— merece una revisión humana siempre."
+        }
+      ],
+      "status": "published",
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-01",
+        "tag-34",
+        "tag-23"
+      ],
+      "relatedIds": [
+        "cont-001",
+        "cont-009"
+      ],
+      "image": "/images/inteligencia-artificial-en-la-redaccion.jpg",
+      "imageAlt": "Imagen de portada del artículo: Guía para usar IA en una redacción sin perder la voz"
+    },
+    {
+      "id": "cont-015",
+      "slug": "los-materiales-del-futuro",
+      "title": "Los materiales del futuro ya están creciendo en un laboratorio",
+      "excerpt": "Micelio, algas y celulosa: una nueva generación de materiales busca sustituir al plástico sin renunciar al rendimiento.",
+      "category": "ciencia",
+      "type": "articulo",
+      "tags": [
+        "materiales",
+        "sostenibilidad"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-11-26T09:20:00Z",
+      "readingMinutes": 6,
+      "featured": false,
+      "status": "published",
+      "cover": {
+        "from": "#3f6212",
+        "to": "#65a30d",
+        "glyph": "❧"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Antes de que existiera el plástico, los hongos ya sabían fabricar espumas ligeras y resistentes. Ahora un puñado de laboratorios intenta industrializar esa idea con el menor consumo energético posible."
+        },
+        {
+          "type": "heading",
+          "text": "Crecer en lugar de fabricar"
+        },
+        {
+          "type": "paragraph",
+          "text": "El micelio se desarrolla en bandejas con residuos agrícolas y, en pocos días, forma una estructura que puede moldearse. La diferencia con un proceso industrial clásico es radical: aquí el material se cultiva, no se sintetiza."
+        },
+        {
+          "type": "quote",
+          "text": "No queremos sustituir un material por otro: queremos cambiar la pregunta que hacemos antes de producir.",
+          "cite": "Equipo de investigación"
+        },
+        {
+          "type": "paragraph",
+          "text": "El reto está en la escala y en la regularidad. Cada lote crece con ligeras variaciones, y los fabricantes necesitan predecir el comportamiento del material antes de incorporarlo a una cadena de producción."
+        }
+      ],
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-35",
+        "tag-36"
+      ],
+      "relatedIds": [
+        "cont-004",
+        "cont-011"
+      ],
+      "image": "/images/los-materiales-del-futuro.jpg",
+      "imageAlt": "Imagen de portada del artículo: Los materiales del futuro ya están creciendo en un laboratorio"
+    },
+    {
+      "id": "cont-016",
+      "slug": "como-se-escribe-un-obituario",
+      "title": "Cómo se escribe un obituario que no se parece a una ficha",
+      "excerpt": "El género más breve del periodismo exige decidir qué vida cabe en cuatrocientas palabras. Hablamos con quienes lo practican.",
+      "category": "cultura",
+      "type": "ensayo",
+      "tags": [
+        "periodismo",
+        "escritura"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-11-22T10:40:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "status": "published",
+      "cover": {
+        "from": "#292524",
+        "to": "#78716c",
+        "glyph": "✦"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Un obituario bien escrito no enumera cargos: describe una manera de estar en el mundo. Es una forma de retrato que no admite la comodidad del adjetivo fácil."
+        },
+        {
+          "type": "heading",
+          "text": "La decisión más difícil"
+        },
+        {
+          "type": "paragraph",
+          "text": "Toda redacción se enfrenta al mismo dilema: quién decide qué se recuerda. La tentación es repetir el currículum; el oficio consiste en encontrar la escena que lo resume."
+        },
+        {
+          "type": "quote",
+          "text": "Un obituario es una historia corta con la desventaja de que no puedes entrevistar al protagonista.",
+          "cite": "Elena Vargas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los mejores se escriben despacio, con fuentes secundarias y mucha atención a las palabras que la persona eligió en vida."
+        }
+      ],
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-23",
+        "tag-37"
+      ],
+      "relatedIds": [
+        "cont-005",
+        "cont-008"
+      ],
+      "image": "/images/como-se-escribe-un-obituario.jpg",
+      "imageAlt": "Imagen de portada del artículo: Cómo se escribe un obituario que no se parece a una ficha"
+    },
+    {
+      "id": "cont-017",
+      "slug": "la-oficina-sin-paredes",
+      "title": "La oficina sin paredes: ergonomía para un espacio que cambia cada día",
+      "excerpt": "Los espacios flexibles prometen colaboración. Su diseño real revela una negociación constante entre ruido, foco y pertenencia.",
+      "category": "diseno",
+      "type": "opinion",
+      "tags": [
+        "espacios",
+        "trabajo"
+      ],
+      "authorId": "aut-5",
+      "publishedAt": "2026-11-18T12:00:00Z",
+      "readingMinutes": 4,
+      "featured": false,
+      "status": "published",
+      "cover": {
+        "from": "#1e293b",
+        "to": "#64748b",
+        "glyph": "▦"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Una oficina sin paredes parece un gesto generoso hasta que intentas concentrarte. La flexibilidad es valiosa solo si existen lugares donde esconderse del ruido."
+        },
+        {
+          "type": "heading",
+          "text": "Diseñar para el foco"
+        },
+        {
+          "type": "paragraph",
+          "text": "La solución no es volver a los pasillos, sino crear grados de privacidad: cabinas breves, salas silenciosas y mesas que se puedan orientar según la tarea."
+        },
+        {
+          "type": "quote",
+          "text": "Un buen espacio de trabajo ofrece opciones, no una única forma de estar.",
+          "cite": "Noa Beltrán"
+        },
+        {
+          "type": "paragraph",
+          "text": "La medida del éxito es sencilla: si nadie tiene que pedir permiso para trabajar en silencio, el diseño está funcionando."
+        }
+      ],
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-38",
+        "tag-17"
+      ],
+      "relatedIds": [
+        "cont-003",
+        "cont-007"
+      ],
+      "image": "/images/la-oficina-sin-paredes.jpg",
+      "imageAlt": "Imagen de portada del artículo: La oficina sin paredes: ergonomía para un espacio que cambia cada día"
+    },
+    {
+      "id": "cont-018",
+      "slug": "presupuestos-con-nombre-y-apellido",
+      "title": "Presupuestos con nombre y apellido: guía para leer las cuentas públicas",
+      "excerpt": "Una partida presupuestaria es una decisión política escrita en números. Estas cinco claves ayudan a entenderla sin ser economista.",
+      "category": "negocios",
+      "type": "guia",
+      "tags": [
+        "datos",
+        "transparencia"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-11-10T08:30:00Z",
+      "readingMinutes": 7,
+      "featured": false,
+      "status": "published",
+      "cover": {
+        "from": "#78350f",
+        "to": "#ca8a04",
+        "glyph": "◫"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Los presupuestos son documentos densos porque combinan lenguaje jurídico, contabilidad y prioridades políticas. La buena noticia es que se pueden leer en capas."
+        },
+        {
+          "type": "heading",
+          "text": "Empieza por lo que cambia"
+        },
+        {
+          "type": "paragraph",
+          "text": "Compara el ejercicio actual con el anterior. Las partidas que más crecen o se recortan suelen contar la historia política del año mejor que cualquier discurso."
+        },
+        {
+          "type": "quote",
+          "text": "Un presupuesto no dice lo que se hace: dice lo que se decide hacer primero.",
+          "cite": "Andrés Solano"
+        },
+        {
+          "type": "paragraph",
+          "text": "Después mira la ejecución. Un gasto previsto que nunca se ejecuta también es una decisión, aunque no aparezca en los titulares."
+        }
+      ],
+      "seriesId": "ser-04",
+      "tagIds": [
+        "tag-11",
+        "tag-24"
+      ],
+      "relatedIds": [
+        "cont-006",
+        "cont-013"
+      ],
+      "image": "/images/presupuestos-con-nombre-y-apellido.jpg",
+      "imageAlt": "Imagen de portada del artículo: Presupuestos con nombre y apellido: guía para leer las cuentas públicas"
+    },
+    {
+      "id": "cont-019",
+      "slug": "el-archivo-de-las-ciudades",
+      "title": "El archivo de las ciudades: quién guarda la memoria de un barrio",
+      "excerpt": "Fotografías, recibos y cartas vecinales forman un patrimonio frágil. Un proyecto vecinal los está rescatando antes de que desaparezcan.",
+      "category": "sociedad",
+      "type": "noticia",
+      "tags": [
+        "memoria",
+        "ciudades"
+      ],
+      "authorId": "aut-1",
+      "publishedAt": "2026-11-06T13:20:00Z",
+      "readingMinutes": 4,
+      "featured": false,
+      "status": "published",
+      "cover": {
+        "from": "#0e7490",
+        "to": "#22d3ee",
+        "glyph": "▤"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "En una asociación de vecinos hay cajas con cartas de hace cincuenta años, negativos sin revelar y actas de reuniones que nadie ha digitalizado."
+        },
+        {
+          "type": "heading",
+          "text": "Un archivo hecho entre todos"
+        },
+        {
+          "type": "paragraph",
+          "text": "El proyecto catalogó ya más de tres mil piezas con la ayuda de personas que reconocen calles y nombres en las fotografías."
+        },
+        {
+          "type": "quote",
+          "text": "Cuando una ciudad pierde su archivo, pierde la capacidad de discutir su propio futuro.",
+          "cite": "Elena Vargas"
+        },
+        {
+          "type": "paragraph",
+          "text": "El siguiente paso es conseguir un espacio estable: mientras tanto, las cajas siguen en un armario prestado."
+        }
+      ],
+      "seriesId": "ser-02",
+      "tagIds": [
+        "tag-39",
+        "tag-05"
+      ],
+      "relatedIds": [
+        "cont-002",
+        "cont-010"
+      ],
+      "image": "/images/el-archivo-de-las-ciudades.jpg",
+      "imageAlt": "Imagen de portada del artículo: El archivo de las ciudades: quién guarda la memoria de un barrio"
+    },
+    {
+      "id": "cont-020",
+      "slug": "ia-y-derechos-de-autor",
+      "title": "IA y derechos de autor: la conversación que la industria cultural aún no ha terminado",
+      "excerpt": "Editores y creadores reclaman reglas claras sobre entrenamiento, atribución y compensación. Recogemos las posiciones sobre la mesa.",
+      "category": "tecnologia",
+      "type": "entrevista",
+      "tags": [
+        "IA",
+        "derechos",
+        "cultura"
+      ],
+      "authorId": "aut-2",
+      "publishedAt": "2026-12-10T09:00:00Z",
+      "readingMinutes": 6,
+      "featured": false,
+      "status": "scheduled",
+      "cover": {
+        "from": "#3730a3",
+        "to": "#818cf8",
+        "glyph": "◎"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La discusión sobre inteligencia artificial y propiedad intelectual ya no es hipotética. Editores, autores y plataformas negocian un marco que todavía no existe."
+        },
+        {
+          "type": "heading",
+          "text": "Tres preguntas abiertas"
+        },
+        {
+          "type": "paragraph",
+          "text": "¿Puede entrenarse un sistema con obras publicadas sin permiso? ¿Cómo se atribuye una colaboración humano-máquina? ¿Quién recibe la compensación cuando una obra se reutiliza?"
+        },
+        {
+          "type": "quote",
+          "text": "Sin reglas claras, la creatividad se convierte en una materia prima gratuita.",
+          "cite": "Representante de autores"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los acuerdos voluntarios avanzan más rápido que la legislación, pero todavía cubren una parte pequeña del ecosistema."
+        }
+      ],
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-01",
+        "tag-40",
+        "tag-41"
+      ],
+      "relatedIds": [
+        "cont-001",
+        "cont-009"
+      ],
+      "image": "/images/ia-y-derechos-de-autor.jpg",
+      "imageAlt": "Imagen de portada del artículo: IA y derechos de autor: la conversación que la industria cultural aún no ha terminado"
+    },
+    {
+      "id": "cont-021",
+      "slug": "diseno-bajo-restricciones",
+      "title": "Diseñar bajo restricciones: accesibilidad como punto de partida",
+      "excerpt": "Pensar en quien lee con lector de pantalla o con poca luz no es un extra: es una disciplina de diseño que mejora el resultado para todos.",
+      "category": "diseno",
+      "type": "guia",
+      "tags": [
+        "accesibilidad",
+        "diseño"
+      ],
+      "authorId": "aut-5",
+      "publishedAt": "2026-12-05T11:30:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "status": "draft",
+      "cover": {
+        "from": "#581c87",
+        "to": "#a78bfa",
+        "glyph": "◇"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La accesibilidad suele llegar al final de un proyecto, cuando ya es caro corregirla. Este borrador propone invertir el orden: empezar por las restricciones."
+        },
+        {
+          "type": "heading",
+          "text": "Comprobar desde el principio"
+        },
+        {
+          "type": "paragraph",
+          "text": "Contraste, navegación por teclado y textos alternativos son decisiones estructurales. Si se toman al inicio, casi no añaden trabajo."
+        },
+        {
+          "type": "quote",
+          "text": "Diseñar para un caso extremo suele resolver el caso normal.",
+          "cite": "Noa Beltrán"
+        },
+        {
+          "type": "paragraph",
+          "text": "Queda pendiente añadir ejemplos comentados de formularios y una checklist para editores de contenido."
+        }
+      ],
+      "seriesId": "ser-03",
+      "tagIds": [
+        "tag-42",
+        "tag-25"
+      ],
+      "relatedIds": [
+        "cont-003",
+        "cont-007"
+      ],
+      "image": "/images/diseno-bajo-restricciones.jpg",
+      "imageAlt": "Imagen de portada del artículo: Diseñar bajo restricciones: accesibilidad como punto de partida"
+    },
+    {
+      "id": "cont-022",
+      "slug": "cuando-el-dato-se-vuelve-ruido",
+      "title": "Cuando el dato se vuelve ruido: los límites del periodismo cuantitativo",
+      "excerpt": "Una mirada crítica sobre la tentación de medirlo todo y la responsabilidad de explicar lo que los números no pueden contar.",
+      "category": "ciencia",
+      "type": "opinion",
+      "tags": [
+        "datos",
+        "ciencia"
+      ],
+      "authorId": "aut-4",
+      "publishedAt": "2026-08-15T10:00:00Z",
+      "readingMinutes": 5,
+      "featured": false,
+      "status": "archived",
+      "cover": {
+        "from": "#374151",
+        "to": "#9ca3af",
+        "glyph": "▨"
+      },
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Los datos aportan rigor, pero también una sensación de certeza que no siempre merecen. Un número en un titular puede simplificar una realidad que era compleja."
+        },
+        {
+          "type": "heading",
+          "text": "La parte que no se mide"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lo que no entra en una base de datos suele ser lo más difícil de narrar: motivaciones, contextos, experiencias que no caben en una columna."
+        },
+        {
+          "type": "quote",
+          "text": "Un buen periodista de datos sabe cuándo dejar de hablar de datos.",
+          "cite": "Andrés Solano"
+        },
+        {
+          "type": "paragraph",
+          "text": "Este artículo quedó archivado tras una revisión del equipo editorial; se mantiene como registro del debate interno."
+        }
+      ],
+      "seriesId": "ser-01",
+      "tagIds": [
+        "tag-11",
+        "tag-43"
+      ],
+      "relatedIds": [
+        "cont-004",
+        "cont-011"
+      ],
+      "image": "/images/cuando-el-dato-se-vuelve-ruido.jpg",
+      "imageAlt": "Imagen de portada del artículo: Cuando el dato se vuelve ruido: los límites del periodismo cuantitativo"
+    }
+  ]
+}

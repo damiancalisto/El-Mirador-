@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe.">
+  <section class="mx-auto flex max-w-6xl flex-col items-center px-5 py-28 text-center sm:px-8">
+    <p class="font-display text-8xl font-semibold text-brand">404</p>
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-tight">Esta página se ha extraviado</h1>
+    <p class="mt-4 max-w-md text-ink-soft">
+      Quizá el contenido cambió de slug o nunca existió. Puedes volver al catálogo y seguir explorando.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:bg-brand"
+        >Ir al inicio</a
+      >
+      <a
+        href="/catalogo"
+        class="rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-brand hover:text-brand"
+        >Ver el catálogo</a
+      >
+    </div>
+  </section>
+</BaseLayout>

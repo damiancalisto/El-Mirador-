@@ -1,0 +1,14 @@
+{
+  "name": "portal-editorial-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API externa (REST) que sirve el catálogo editorial en formato JSON para el portal Astro.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import {
+  formatDate,
+  getAuthor,
+  getCategoriesWithCounts,
+  getContents,
+  getFeaturedContents,
+  getSeries,
+  getStats,
+} from '../lib/api';
+
+const [featured, categories, series, stats, latest] = await Promise.all([
+  getFeaturedContents(1),
+  getCategoriesWithCounts(),
+  getSeries(),
+  getStats(),
+  getContents({ limit: 7 }),
+]);
+
+const hero = featured[0];
+const heroAuthor = await getAuthor(hero.authorId);
+const recent = latest.filter((item) => item.slug !== hero.slug).slice(0, 6);
+
+const figures = [
+  { value: stats.contents, label: 'Contenidos' },
+  { value: stats.categories, label: 'Secciones' },
+  { value: stats.series, label: 'Colecciones' },
+  { value: stats.authors, label: 'Firmas' },
+];
+---
+
+<BaseLayout title="Inicio" activeNav="inicio">
+  <!-- Cabecera editorial -->
+  <section class="border-b border-line">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <p class="flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-brand uppercase">
+          <span class="h-px w-8 bg-brand"></span>
+          Edición de diciembre 2026 · Nº 14
+        </p>
+        <h1 class="mt-6 font-display text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+          Ideas que merecen
+          <span class="block italic text-brand">un minuto de tu atención.</span>
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">
+          Periodismo, cultura y diseño para leer sin prisa. Una selección de historias bien
+          contadas, servidas desde un catálogo abierto y fácil de consultar.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a
+            href="/catalogo"
+            class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brand"
+            >Explorar el catálogo <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <p class="mt-8 text-xs tracking-wide text-ink-soft">
+          {stats.contents} contenidos · {stats.categories} secciones · {stats.series} colecciones ·
+          actualizado el 1 de diciembre
+        </p>
+      </div>
+
+      <!-- Portada destacada -->
+      <a
+        href={`/contenido/${hero.slug}`}
+        class="group relative block overflow-hidden rounded-2xl shadow-card"
+      >
+        <img
+          src={hero.image}
+          alt={hero.imageAlt}
+          loading="eager"
+          decoding="async"
+          transition:name={`cover-${hero.slug}`}
+          class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0" style={`background-image: linear-gradient(150deg, ${hero.cover.from}cc, ${hero.cover.to}99)`}></div>
+        <div class="cover-grain absolute inset-0"></div>
+        <div class="relative flex min-h-80 flex-col justify-between p-8 sm:p-10">
+          <div class="flex items-center justify-between text-white">
+            <span class="rounded-full border border-white/40 px-3 py-1 text-[0.65rem] font-bold tracking-[0.2em] uppercase"
+              >En portada</span
+            >
+            <span class="text-[0.7rem] font-medium tracking-wide">{hero.readingMinutes} min</span>
+          </div>
+          <div class="relative mt-16 text-white">
+            <h2 transition:name={`title-${hero.slug}`} class="font-display text-3xl leading-tight font-semibold sm:text-4xl">{hero.title}</h2>
+            <p class="mt-4 line-clamp-3 text-sm leading-relaxed text-white/80">{hero.excerpt}</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-white/25 pt-5 text-xs">
+              <span class="grid size-8 place-items-center rounded-full bg-white/20 font-display font-bold">
+                {heroAuthor?.avatar}
+              </span>
+              <span>
+                <span class="block font-semibold">{heroAuthor?.name}</span>
+                <span class="block text-white/70">{formatDate(hero.publishedAt)}</span>
+              </span>
+              <span class="ml-auto text-2xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Cifras del catálogo -->
+  <section class="border-b border-line bg-paper-card" aria-label="Cifras del catálogo">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 sm:px-8 md:grid-cols-4">
+      {
+        figures.map((figure) => (
+          <div class="px-2 py-7 text-center md:py-8">
+            <p class="font-display text-4xl font-semibold tracking-tight text-brand sm:text-5xl">
+              {figure.value}
+            </p>
+            <p class="mt-1 text-[0.7rem] font-semibold tracking-[0.16em] text-ink-soft uppercase">
+              {figure.label}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Últimas publicaciones -->
+  <section class="mx-auto max-w-6xl px-5 pt-20 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Recién publicado</p>
+        <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Lo último</h2>
+      </div>
+      <a href="/catalogo" class="text-sm font-semibold text-brand hover:underline"
+        >Ver todo el catálogo →</a
+      >
+    </div>
+
+    <div class="mt-10 border-t border-ink pt-8">
+      <ContentCard item={hero} variant="featured" />
+    </div>
+
+    <div class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {recent.map((item) => <ContentCard item={item} />)}
+    </div>
+  </section>
+
+  <!-- Secciones -->
+  <section id="categorias" class="mx-auto max-w-6xl scroll-mt-28 px-5 pt-24 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Nuestros temas</p>
+        <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Secciones</h2>
+      </div>
+      <p class="max-w-xs text-sm text-ink-soft">Filtra el catálogo por cualquiera de nuestras líneas editoriales.</p>
+    </div>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categories.map((category) => (
+          <a
+            href={`/catalogo?category=${category.slug}`}
+            class="group overflow-hidden rounded-xl border border-line bg-paper-card shadow-card transition-all hover:-translate-y-1 hover:border-brand"
+          >
+            <div class="relative aspect-[16/9] overflow-hidden">
+              <img
+                src={`/images/categoria-${category.slug}.jpg`}
+                alt={`Imagen de la sección ${category.name}`}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 font-display text-2xl font-semibold text-white">
+                {category.name}
+              </span>
+              <span class="absolute top-3 right-3 rounded-full bg-paper-card/90 px-2.5 py-1 text-[0.65rem] font-bold text-ink">
+                {category.count} piezas
+              </span>
+            </div>
+            <div class="p-5">
+              <p class="text-sm leading-relaxed text-ink-soft">{category.description}</p>
+              <span class="mt-3 inline-block text-sm font-semibold text-brand">Explorar →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Colecciones -->
+  <section id="colecciones" class="mx-auto max-w-6xl scroll-mt-28 px-5 pt-20 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-[0.2em] text-brand uppercase">Lecturas encadenadas</p>
+        <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Colecciones</h2>
+      </div>
+      <p class="max-w-sm text-sm text-ink-soft">
+        Cada contenido pertenece a una serie editorial; las piezas relacionadas se declaran en el JSON.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2">
+      {
+        series.map((item) => (
+          <a
+            href={`/catalogo?series=${item.id}`}
+            class="group overflow-hidden rounded-xl border border-line bg-paper-card shadow-card transition-all hover:-translate-y-1 hover:border-brand"
+          >
+            <div class="relative aspect-[16/9] overflow-hidden">
+              <img
+                src={`/images/coleccion-${item.slug}.jpg`}
+                alt={`Imagen de la colección ${item.name}`}
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent"></div>
+              <span class="absolute bottom-3 left-4 font-display text-2xl font-semibold text-white">
+                {item.name}
+              </span>
+              <span class="absolute top-3 right-3 rounded-full bg-paper-card/90 px-2.5 py-1 text-[0.65rem] font-bold text-ink">
+                {item.count} piezas
+              </span>
+            </div>
+            <div class="p-5">
+              <p class="text-sm leading-relaxed text-ink-soft">{item.description}</p>
+              <span class="mt-3 inline-block text-sm font-semibold text-brand">Ver colección →</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+</BaseLayout>
